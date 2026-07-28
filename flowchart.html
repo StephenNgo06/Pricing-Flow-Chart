@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>PMAX CPQ — Sơ đồ luồng hệ thống Pricing (ISO 5807/DIN 66001)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  html, body { margin:0; padding:0; background:#e9ebf1; font-family:'Inter','Segoe UI',Arial,sans-serif; }
+  .toolbar {
+    position: sticky; top: 0; z-index: 10; display:flex; align-items:center; gap:14px;
+    background:#0d1730; color:#fff; padding:10px 22px; box-shadow:0 2px 10px rgba(0,0,0,0.25);
+    font-size:13.5px;
+  }
+  .toolbar b { font-weight:800; letter-spacing:.3px; }
+  .toolbar span.tag { background:#1c2b4a; padding:4px 10px; border-radius:20px; font-weight:600; color:#b9c4e0; }
+  .hint { margin-left:auto; color:#9fb3e0; font-size:12.5px; }
+  .canvas-wrap {
+    overflow:auto; width:100%; height: calc(100vh - 48px);
+    padding: 24px;
+    box-sizing:border-box;
+  }
+  .canvas-inner {
+    background:#fff; box-shadow:0 4px 24px rgba(20,30,60,0.12); border-radius:10px; padding:10px;
+    display:inline-block;
+  }
+  svg { display:block; }
+</style>
+</head>
+<body>
+  <div class="toolbar">
+    <b>PMAX CPQ</b><span class="tag">Full Pricing System Flowchart</span><span class="tag">ISO 5807 / DIN 66001</span>
+    <span class="hint">Cuộn ngang / dọc hoặc Ctrl+Scroll để zoom trình duyệt — sơ đồ rộng ~6670px</span>
+  </div>
+  <div class="canvas-wrap">
+    <div class="canvas-inner">
+<svg width="6670.0" height="3766.0" viewBox="0.0 -90.0 6670.0 3766.0" xmlns="http://www.w3.org/2000/svg" font-family="'Inter','Segoe UI',Arial,sans-serif"><rect x="0.0" y="-90.0" width="6670.0" height="3766.0" fill="#ffffff"/><defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.4" markerHeight="7.4" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#5b6478"/>
+  </marker>
+</defs><rect x="5790" y="-75" width="560" height="3711.0" fill="#eef1f8" opacity="0.55"/>
+<rect x="4870" y="-75" width="560" height="3711.0" fill="#fbeeee" opacity="0.55"/>
+<rect x="3950" y="-75" width="560" height="3711.0" fill="#fbf3e6" opacity="0.55"/>
+<rect x="3030" y="-75" width="560" height="3711.0" fill="#eef4f0" opacity="0.55"/>
+<rect x="2110" y="-75" width="560" height="3711.0" fill="#eef4f0" opacity="0.55"/>
+<rect x="1190" y="-75" width="560" height="3711.0" fill="#eef1f8" opacity="0.55"/>
+<rect x="270" y="-75" width="560" height="3711.0" fill="#eef1f8" opacity="0.55"/>
+<rect x="300" y="-55" width="500" height="78" rx="8" fill="#1c2b4a"/>
+<rect x="300" y="-55" width="500" height="6" rx="3" fill="#3b5bb2"/>
+<text x="550.0" y="-23" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="15.5" font-weight="800" fill="#ffffff">PHASE A — DEAL INTAKE</text>
+<text x="550.0" y="-3" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="11.8" font-weight="500" fill="#b9c4e0">Frontend: Home → New Deal → Manual Wizard / Import Excel</text>
+<text x="550.0" y="13" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="11.8" font-weight="500" fill="#b9c4e0">→ Preview</text>
+<rect x="1220" y="-55" width="500" height="78" rx="8" fill="#1c2b4a"/>
+<rect x="1220" y="-55" width="500" height="6" rx="3" fill="#3b5bb2"/>
+<text x="1470.0" y="-23" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="15.5" font-weight="800" fill="#ffffff">PHASE B — saveDeal() ORCHESTRATOR</text>
+<text x="1470.0" y="-3" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="11.8" font-weight="500" fill="#b9c4e0">code.js — ghi 7 fact table &amp; gọi các pricing engine</text>
+<rect x="2140" y="-55" width="500" height="78" rx="8" fill="#1c2b4a"/>
+<rect x="2140" y="-55" width="500" height="6" rx="3" fill="#3b5bb2"/>
+<text x="2390.0" y="-23" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="15.5" font-weight="800" fill="#ffffff">PHASE C — COST-PLUS PRICING ENGINE</text>
+<text x="2390.0" y="-3" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="11.8" font-weight="500" fill="#b9c4e0">PricingEngine.js — waterfall P0 → P_final (7 pillar),</text>
+<text x="2390.0" y="13" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="11.8" font-weight="500" fill="#b9c4e0">lặp theo SKU</text>
+<rect x="3060" y="-55" width="500" height="78" rx="8" fill="#1c2b4a"/>
+<rect x="3060" y="-55" width="500" height="6" rx="3" fill="#3b5bb2"/>
+<text x="3310.0" y="-23" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="15.5" font-weight="800" fill="#ffffff">PHASE D — ADVANCED PRICING MODELS</text>
+<text x="3310.0" y="-3" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="11.8" font-weight="500" fill="#b9c4e0">PricingEngine_Advanced.js — Competitor · Value-Based ·</text>
+<text x="3310.0" y="13" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="11.8" font-weight="500" fill="#b9c4e0">BEP · PnL</text>
+<rect x="3980" y="-55" width="500" height="78" rx="8" fill="#1c2b4a"/>
+<rect x="3980" y="-55" width="500" height="6" rx="3" fill="#3b5bb2"/>
+<text x="4230.0" y="-23" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="15.5" font-weight="800" fill="#ffffff">PHASE E — BLENDED MARGIN &amp; GOVERNANCE</text>
+<text x="4230.0" y="-3" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="11.8" font-weight="500" fill="#b9c4e0">buildPricingAuditTrail_() — xác định cấp duyệt (DOA)</text>
+<rect x="4900" y="-55" width="500" height="78" rx="8" fill="#1c2b4a"/>
+<rect x="4900" y="-55" width="500" height="6" rx="3" fill="#3b5bb2"/>
+<text x="5150.0" y="-23" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="15.5" font-weight="800" fill="#ffffff">PHASE F — APPROVAL EMAIL LOOP</text>
+<text x="5150.0" y="-3" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="11.8" font-weight="500" fill="#b9c4e0">Gmail Approve/Reject qua token link — tuần tự theo tier</text>
+<rect x="5820" y="-55" width="500" height="78" rx="8" fill="#1c2b4a"/>
+<rect x="5820" y="-55" width="500" height="6" rx="3" fill="#3b5bb2"/>
+<text x="6070.0" y="-23" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="15.5" font-weight="800" fill="#ffffff">PHASE H — CONSUMPTION SCREENS</text>
+<text x="6070.0" y="-3" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="11.8" font-weight="500" fill="#b9c4e0">View Deal · Pricing Results · PnL Planning · Portfolio ·</text>
+<text x="6070.0" y="13" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="11.8" font-weight="500" fill="#b9c4e0">Export</text>
+<rect x="2140" y="2855" width="500" height="78" rx="8" fill="#1c2b4a"/>
+<rect x="2140" y="2855" width="500" height="6" rx="3" fill="#2e8b57"/>
+<text x="2390.0" y="2887" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="15.5" font-weight="800" fill="#ffffff">PHASE G — PORTFOLIO SNAPSHOT</text>
+<text x="2390.0" y="2907" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="11.8" font-weight="500" fill="#b9c4e0">PortfolioOptimization.js — chạy lại</text>
+<text x="2390.0" y="2923" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="11.8" font-weight="500" fill="#b9c4e0">sau MỖI lần saveDeal()</text>
+<text x="300" y="-147" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="30" font-weight="800" fill="#0d1730">PMAX CPQ — SƠ ĐỒ LUỒNG XỬ LÝ HỆ THỐNG PRICING</text>
+<text x="300" y="-119" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="15.5" font-weight="500" fill="#4a4f5c">Lưu đồ thuật toán chuẩn ISO 5807 / DIN 66001 — dựng lại từ mã nguồn thực tế: code.js · PricingEngine.js · PricingEngine_Advanced.js · PortfolioOptimization.js · DealExport.js · PF_JS_*.html</text>
+<text x="2180" y="-177" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13" font-weight="800" fill="#0d1730">CHÚ GIẢI KÝ HIỆU (ISO 5807 / DIN 66001)</text>
+<rect x="2180" y="-163" width="46" height="26" rx="13.0" ry="13.0" fill="#1c2b4a" stroke="#0d1730" stroke-width="2"/>
+<text x="2203.0" y="-150.0" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="700" fill="#ffffff"></text>
+<text x="2236" y="-146.0" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="12.3" font-weight="600" fill="#2c3348">Bắt đầu / Kết thúc</text>
+<rect x="2650" y="-163" width="46" height="26" rx="6" ry="6" fill="#ffffff" stroke="#2c3e63" stroke-width="1.6"/>
+<text x="2673.0" y="-150.0" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a"></text>
+<text x="2706" y="-146.0" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="12.3" font-weight="600" fill="#2c3348">Bước xử lý (process)</text>
+<rect x="3120" y="-163" width="46" height="26" rx="4" ry="4" fill="#eef2ff" stroke="#3949ab" stroke-width="1.8"/>
+<line x1="3129" y1="-163" x2="3129" y2="-137" stroke="#3949ab" stroke-width="1.8"/>
+<line x1="3157" y1="-163" x2="3157" y2="-137" stroke="#3949ab" stroke-width="1.8"/>
+<text x="3143.0" y="-150.0" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a"></text>
+<text x="3176" y="-146.0" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="12.3" font-weight="600" fill="#2c3348">Gọi hàm con / sub-process</text>
+<polygon points="3613.0,-163 3636,-150.0 3613.0,-137 3590,-150.0" fill="#fff4d6" stroke="#c98a12" stroke-width="1.8"/>
+<text x="3613.0" y="-150.0" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="12.6" font-weight="600" fill="#5c3d05"></text>
+<text x="3646" y="-146.0" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="12.3" font-weight="600" fill="#2c3348">Điểm quyết định (Có/Không)</text>
+<polygon points="2202,-123 2226,-123 2204,-97 2180,-97" fill="#e7f5ec" stroke="#2e8b57" stroke-width="1.8"/>
+<text x="2203.0" y="-110.0" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#154d2c"></text>
+<text x="2236" y="-106.0" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="12.3" font-weight="600" fill="#2c3348">Đối tượng dữ liệu (state / JSON)</text>
+<path d="M2650,-123 L2696,-123 L2696,-109 Q2684.5,-85 2673.0,-103.0 Q2661.5,-121 2650,-109 Z" fill="#f2f2f2" stroke="#6b6f76" stroke-width="1.6"/>
+<text x="2673.0" y="-114.0" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#33363b"></text>
+<text x="2706" y="-106.0" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="12.3" font-weight="600" fill="#2c3348">Tài liệu / File / Email</text>
+<polygon points="3120,-123 3166,-123 3166,-108.7 3143.0,-97 3120,-108.7" fill="#1c2b4a" stroke="#0d1730" stroke-width="2"/>
+<text x="3143.0" y="-114.0" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="12.5" font-weight="700" fill="#ffffff"></text>
+<text x="3176" y="-106.0" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="12.3" font-weight="600" fill="#2c3348">Điểm nối liên trang (off-page)</text>
+<polygon points="3604,-123 3622,-123 3636,-109 3636,-111 3622,-97 3604,-97 3590,-111 3590,-109" fill="#fdeaea" stroke="#b23b3b" stroke-width="1.8" stroke-dasharray="5,3"/>
+<text x="3613.0" y="-110.0" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#5c1414"></text>
+<text x="3646" y="-106.0" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="12.3" font-weight="600" fill="#2c3348">Vòng lặp (per-item iterator)</text>
+<text x="300" y="3658.0" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="12" font-weight="500" fill="#8a8f9c">Đường nét đứt màu xanh lá = phản hồi cập nhật lại màn hình · Đường nét đứt màu xám = vòng lặp quay về Home · Vòng tròn/ngũ giác xanh navy = điểm nối giữa các Phase (đọc theo nhãn &quot; (X) →&quot;).</text>
+<rect x="300.0" y="210" width="500" height="70" rx="35.0" ry="35.0" fill="#1c2b4a" stroke="#0d1730" stroke-width="2"/>
+<text x="550.0" y="236.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="700" fill="#ffffff">BẮT ĐẦU</text>
+<text x="550.0" y="253.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="700" fill="#ffffff">User mở PMAX CPQ (Home)</text>
+<rect x="300.0" y="324" width="500" height="66" rx="6" ry="6" fill="#ffffff" stroke="#2c3e63" stroke-width="1.6"/>
+<text x="550.0" y="348.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">Router.go(&#x27;newdeal&#x27;)</text>
+<text x="550.0" y="365.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">NewDealChoice.open()</text>
+<polygon points="550.0,434 800.0,493.0 550.0,552 300.0,493.0" fill="#fff4d6" stroke="#c98a12" stroke-width="1.8"/>
+<text x="550.0" y="484.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="12.6" font-weight="600" fill="#5c3d05">Tạo deal thủ công hay</text>
+<text x="550.0" y="501.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="12.6" font-weight="600" fill="#5c3d05">Import từ Excel?</text>
+<path d="M550.0,280.0 L550.0,324.0" fill="none" stroke="#5b6478" stroke-width="2.2" marker-end="url(#arrow)"/>
+<path d="M550.0,390.0 L550.0,434.0" fill="none" stroke="#5b6478" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="70.0" y="596" width="210" height="106" rx="4" ry="4" fill="#eef2ff" stroke="#3949ab" stroke-width="1.8"/>
+<line x1="79.0" y1="596" x2="79.0" y2="702" stroke="#3949ab" stroke-width="1.8"/>
+<line x1="271.0" y1="596" x2="271.0" y2="702" stroke="#3949ab" stroke-width="1.8"/>
+<text x="175.0" y="623.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">NewDeal Wizard – 7 bước:</text>
+<text x="175.0" y="640.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">Overview → Competitor →</text>
+<text x="175.0" y="657.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">Value-Based → Term →</text>
+<text x="175.0" y="674.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">SKU/Revenue → Cost → PPC</text>
+<rect x="820.0" y="596" width="210" height="84" rx="6" ry="6" fill="#ffffff" stroke="#2c3e63" stroke-width="1.6"/>
+<text x="925.0" y="621.0" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">ImportDeal.open()</text>
+<text x="925.0" y="638.0" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">Tìm &amp; chọn Project</text>
+<text x="925.0" y="655.0" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">(prefill Overview)</text>
+<path d="M300.0,493.0 L175.0,596.0" fill="none" stroke="#5b6478" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="233.5" y="531.5" width="59.2" height="17" rx="3" fill="#f7f8fb" opacity="0.95"/>
+<text x="237.5" y="544.5" font-family="Inter,Arial,sans-serif" font-size="11.4" font-weight="700" fill="#5b6478">Thủ công</text>
+<path d="M800.0,493.0 L925.0,596.0" fill="none" stroke="#5b6478" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="858.5" y="531.5" width="84.80000000000001" height="17" rx="3" fill="#f7f8fb" opacity="0.95"/>
+<text x="862.5" y="544.5" font-family="Inter,Arial,sans-serif" font-size="11.4" font-weight="700" fill="#5b6478">Import Excel</text>
+<path d="M820.0,746 L1030.0,746 L1030.0,830 Q977.5,854 925.0,836.0 Q872.5,818 820.0,830 Z" fill="#f2f2f2" stroke="#6b6f76" stroke-width="1.6"/>
+<text x="925.0" y="773.0" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#33363b">downloadTemplate()</text>
+<text x="925.0" y="790.0" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#33363b">Patch 4 cell Overview vào</text>
+<text x="925.0" y="807.0" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#33363b">Template #1 (.xlsm) → tải file</text>
+<path d="M925.0,680.0 L925.0,746.0" fill="none" stroke="#5b6478" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="820.0" y="886" width="210" height="102" rx="6" ry="6" fill="#ffffff" stroke="#2c3e63" stroke-width="1.6"/>
+<text x="925.0" y="911.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">User điền Excel offline:</text>
+<text x="925.0" y="928.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">INPUT_Overview,</text>
+<text x="925.0" y="945.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">INPUT_PPC_TOP/BOTTOM_DOWN,</text>
+<text x="925.0" y="962.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">INPUT_Project_Planning</text>
+<path d="M925.0,842.0 L925.0,886.0" fill="none" stroke="#5b6478" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="820.0" y="1032" width="210" height="84" rx="6" ry="6" fill="#ffffff" stroke="#2c3e63" stroke-width="1.6"/>
+<text x="925.0" y="1057.0" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">Upload file đã điền</text>
+<text x="925.0" y="1074.0" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">handleUploadFile()</text>
+<text x="925.0" y="1091.0" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">→ XLSX.read()</text>
+<path d="M925.0,988.0 L925.0,1032.0" fill="none" stroke="#5b6478" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="300.0" y="1160" width="500" height="106" rx="4" ry="4" fill="#eef2ff" stroke="#3949ab" stroke-width="1.8"/>
+<line x1="309.0" y1="1160" x2="309.0" y2="1266" stroke="#3949ab" stroke-width="1.8"/>
+<line x1="791.0" y1="1160" x2="791.0" y2="1266" stroke="#3949ab" stroke-width="1.8"/>
+<text x="550.0" y="1187.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">ImportParser.parse(workbook):</text>
+<text x="550.0" y="1204.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">parseOverview_ / parseSkuRevenue_ /</text>
+<text x="550.0" y="1221.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">parseBudgetPlanning_ /</text>
+<text x="550.0" y="1238.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">parsePeopleCostPlanning_</text>
+<path d="M175.0,702.0 L175.0,931.0 L550.0,931.0 L550.0,1160.0" fill="none" stroke="#5b6478" stroke-width="2.2" marker-end="url(#arrow)"/>
+<path d="M925.0,1116.0 L925.0,1138.0 L550.0,1138.0 L550.0,1160.0" fill="none" stroke="#5b6478" stroke-width="2.2" marker-end="url(#arrow)"/>
+<polygon points="322.0,1310 800.0,1310 778.0,1418 300.0,1418" fill="#e7f5ec" stroke="#2e8b57" stroke-width="1.8"/>
+<text x="550.0" y="1338.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#154d2c">Deal object (client-side state)</text>
+<text x="550.0" y="1355.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#154d2c">overall · term · valueBased ·</text>
+<text x="550.0" y="1372.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#154d2c">competitors · revenue · cost ·</text>
+<text x="550.0" y="1389.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#154d2c">ppc · revenueAdjustment</text>
+<path d="M550.0,1266.0 L550.0,1310.0" fill="none" stroke="#5b6478" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="300.0" y="1462" width="500" height="66" rx="6" ry="6" fill="#ffffff" stroke="#2c3e63" stroke-width="1.6"/>
+<text x="550.0" y="1486.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">DealPreview</text>
+<text x="550.0" y="1503.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">— rà soát toàn bộ deal trước khi lưu</text>
+<path d="M550.0,1418.0 L550.0,1462.0" fill="none" stroke="#5b6478" stroke-width="2.2" marker-end="url(#arrow)"/>
+<polygon points="550.0,1572 800.0,1631.0 550.0,1690 300.0,1631.0" fill="#fff4d6" stroke="#c98a12" stroke-width="1.8"/>
+<text x="550.0" y="1622.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="12.6" font-weight="600" fill="#5c3d05">Lưu Draft hay Submit?</text>
+<text x="550.0" y="1639.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="12.6" font-weight="600" fill="#5c3d05">(cả 2 đều gọi saveDeal())</text>
+<path d="M550.0,1528.0 L550.0,1572.0" fill="none" stroke="#5b6478" stroke-width="2.2" marker-end="url(#arrow)"/>
+<polygon points="300.0,1734 800.0,1734 800.0,1768.1 550.0,1796 300.0,1768.1" fill="#1c2b4a" stroke="#0d1730" stroke-width="2"/>
+<text x="550.0" y="1752.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">→ (B)</text>
+<text x="550.0" y="1769.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">saveDeal(payload)</text>
+<path d="M550.0,1690.0 L550.0,1734.0" fill="none" stroke="#5b6478" stroke-width="2.2" marker-end="url(#arrow)"/>
+<polygon points="1220.0,210 1720.0,210 1720.0,244.1 1470.0,272 1220.0,244.1" fill="#1c2b4a" stroke="#0d1730" stroke-width="2"/>
+<text x="1470.0" y="228.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">(A) →</text>
+<text x="1470.0" y="245.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">payload nhận từ Frontend</text>
+<rect x="1220.0" y="316" width="500" height="84" rx="6" ry="6" fill="#ffffff" stroke="#2c3e63" stroke-width="1.6"/>
+<text x="1470.0" y="341.0" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">decorateRevenueRowsWithAdjustment_()</text>
+<text x="1470.0" y="358.0" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">→ GP2 Base cộng Mgmt Fee /</text>
+<text x="1470.0" y="375.0" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">Rebate / Discount đã nhập</text>
+<rect x="1220.0" y="444" width="500" height="84" rx="6" ry="6" fill="#ffffff" stroke="#2c3e63" stroke-width="1.6"/>
+<text x="1470.0" y="469.0" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">Ghi fact_overall (1 dòng/deal)</text>
+<text x="1470.0" y="486.0" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">volume_deal = Σrevenue +</text>
+<text x="1470.0" y="503.0" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">on-top/each net adjustment</text>
+<rect x="1220.0" y="572" width="500" height="66" rx="6" ry="6" fill="#ffffff" stroke="#2c3e63" stroke-width="1.6"/>
+<text x="1470.0" y="596.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">Ghi fact_term &amp; fact_value_based</text>
+<text x="1470.0" y="613.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">(1 dòng/deal — xoá cũ, ghi mới)</text>
+<rect x="1220.0" y="682" width="500" height="48" rx="6" ry="6" fill="#ffffff" stroke="#2c3e63" stroke-width="1.6"/>
+<text x="1470.0" y="706.0" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">Ghi fact_competitor (multi-row)</text>
+<rect x="1220.0" y="774" width="500" height="66" rx="6" ry="6" fill="#ffffff" stroke="#2c3e63" stroke-width="1.6"/>
+<text x="1470.0" y="798.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">Ghi fact_revenue (multi-row SKU)</text>
+<text x="1470.0" y="815.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">gắn bu = overall.bu cho mọi dòng</text>
+<rect x="1220.0" y="884" width="500" height="66" rx="6" ry="6" fill="#ffffff" stroke="#2c3e63" stroke-width="1.6"/>
+<text x="1470.0" y="908.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">Ghi adjustment summary</text>
+<text x="1470.0" y="925.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">(try/catch — không chặn save)</text>
+<rect x="1220.0" y="994" width="500" height="66" rx="6" ry="6" fill="#ffffff" stroke="#2c3e63" stroke-width="1.6"/>
+<text x="1470.0" y="1018.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">Ghi fact_cost &amp; fact_ppc</text>
+<text x="1470.0" y="1035.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">(Project Planning — multi-row)</text>
+<rect x="1220.0" y="1104" width="500" height="66" rx="6" ry="6" fill="#ffffff" stroke="#2c3e63" stroke-width="1.6"/>
+<text x="1470.0" y="1128.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">invalidateDealListCache()</text>
+<text x="1470.0" y="1145.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">invalidateDealMemo_()</text>
+<rect x="1220.0" y="1214" width="500" height="52" rx="4" ry="4" fill="#eef2ff" stroke="#3949ab" stroke-width="1.8"/>
+<line x1="1229.0" y1="1214" x2="1229.0" y2="1266" stroke="#3949ab" stroke-width="1.8"/>
+<line x1="1711.0" y1="1214" x2="1711.0" y2="1266" stroke="#3949ab" stroke-width="1.8"/>
+<text x="1470.0" y="1240.0" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">writeCostPlusPricing_(dealId)</text>
+<rect x="1220.0" y="1310" width="500" height="52" rx="4" ry="4" fill="#eef2ff" stroke="#3949ab" stroke-width="1.8"/>
+<line x1="1229.0" y1="1310" x2="1229.0" y2="1362" stroke="#3949ab" stroke-width="1.8"/>
+<line x1="1711.0" y1="1310" x2="1711.0" y2="1362" stroke="#3949ab" stroke-width="1.8"/>
+<text x="1470.0" y="1336.0" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">writeAdvancedPricing_(dealId)</text>
+<rect x="1220.0" y="1406" width="500" height="84" rx="6" ry="6" fill="#ffffff" stroke="#2c3e63" stroke-width="1.6"/>
+<text x="1470.0" y="1431.0" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">writePricingSnapshot_() +</text>
+<text x="1470.0" y="1448.0" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">writePnlSnapshot_()</text>
+<text x="1470.0" y="1465.0" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">(cache JSON — đọc 1 dòng)</text>
+<rect x="1220.0" y="1534" width="500" height="52" rx="4" ry="4" fill="#eef2ff" stroke="#3949ab" stroke-width="1.8"/>
+<line x1="1229.0" y1="1534" x2="1229.0" y2="1586" stroke="#3949ab" stroke-width="1.8"/>
+<line x1="1711.0" y1="1534" x2="1711.0" y2="1586" stroke="#3949ab" stroke-width="1.8"/>
+<text x="1470.0" y="1560.0" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">writePortfolioSnapshot_()</text>
+<rect x="1220.0" y="1630" width="500" height="70" rx="35.0" ry="35.0" fill="#1c2b4a" stroke="#0d1730" stroke-width="2"/>
+<text x="1470.0" y="1656.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="700" fill="#ffffff">Trả {dealId, status, warnings}</text>
+<text x="1470.0" y="1673.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="700" fill="#ffffff">về Frontend</text>
+<path d="M1470.0,272.0 L1470.0,316.0" fill="none" stroke="#5b6478" stroke-width="2.2" marker-end="url(#arrow)"/>
+<path d="M1470.0,400.0 L1470.0,444.0" fill="none" stroke="#5b6478" stroke-width="2.2" marker-end="url(#arrow)"/>
+<path d="M1470.0,528.0 L1470.0,572.0" fill="none" stroke="#5b6478" stroke-width="2.2" marker-end="url(#arrow)"/>
+<path d="M1470.0,638.0 L1470.0,682.0" fill="none" stroke="#5b6478" stroke-width="2.2" marker-end="url(#arrow)"/>
+<path d="M1470.0,730.0 L1470.0,774.0" fill="none" stroke="#5b6478" stroke-width="2.2" marker-end="url(#arrow)"/>
+<path d="M1470.0,840.0 L1470.0,884.0" fill="none" stroke="#5b6478" stroke-width="2.2" marker-end="url(#arrow)"/>
+<path d="M1470.0,950.0 L1470.0,994.0" fill="none" stroke="#5b6478" stroke-width="2.2" marker-end="url(#arrow)"/>
+<path d="M1470.0,1060.0 L1470.0,1104.0" fill="none" stroke="#5b6478" stroke-width="2.2" marker-end="url(#arrow)"/>
+<path d="M1470.0,1170.0 L1470.0,1214.0" fill="none" stroke="#5b6478" stroke-width="2.2" marker-end="url(#arrow)"/>
+<path d="M1470.0,1266.0 L1470.0,1310.0" fill="none" stroke="#5b6478" stroke-width="2.2" marker-end="url(#arrow)"/>
+<path d="M1470.0,1362.0 L1470.0,1406.0" fill="none" stroke="#5b6478" stroke-width="2.2" marker-end="url(#arrow)"/>
+<path d="M1470.0,1490.0 L1470.0,1534.0" fill="none" stroke="#5b6478" stroke-width="2.2" marker-end="url(#arrow)"/>
+<path d="M1470.0,1586.0 L1470.0,1630.0" fill="none" stroke="#5b6478" stroke-width="2.2" marker-end="url(#arrow)"/>
+<polygon points="2140.0,210 2640.0,210 2640.0,244.1 2390.0,272 2140.0,244.1" fill="#1c2b4a" stroke="#0d1730" stroke-width="2"/>
+<text x="2390.0" y="228.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">(B) →</text>
+<text x="2390.0" y="245.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">dealId</text>
+<rect x="2140.0" y="316" width="500" height="84" rx="6" ry="6" fill="#ffffff" stroke="#2c3e63" stroke-width="1.6"/>
+<text x="2390.0" y="341.0" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">getDeal(dealId)</text>
+<text x="2390.0" y="358.0" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">đọc overall/term/valueBased/</text>
+<text x="2390.0" y="375.0" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">competitor/revenue/cost/ppc</text>
+<polygon points="2390.0,444 2640.0,503.0 2390.0,562 2140.0,503.0" fill="#fff4d6" stroke="#c98a12" stroke-width="1.8"/>
+<text x="2390.0" y="503.0" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="12.6" font-weight="600" fill="#5c3d05">revenue.length === 0 ?</text>
+<path d="M2390.0,272.0 L2390.0,316.0" fill="none" stroke="#5b6478" stroke-width="2.2" marker-end="url(#arrow)"/>
+<path d="M2390.0,400.0 L2390.0,444.0" fill="none" stroke="#5b6478" stroke-width="2.2" marker-end="url(#arrow)"/>
+<path d="M1760,444 L1990,444 L1990,510 Q1932.5,534 1875.0,516.0 Q1817.5,498 1760,510 Z" fill="#f2f2f2" stroke="#6b6f76" stroke-width="1.6"/>
+<text x="1875.0" y="470.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#33363b">Warning: &#x27;Deal chưa có</text>
+<text x="1875.0" y="487.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#33363b">SKU/Revenue&#x27; → rows = []</text>
+<path d="M2140.0,503.0 L1875.0,444.0" fill="none" stroke="#5b6478" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="2003.5" y="460.5" width="20.8" height="17" rx="3" fill="#f7f8fb" opacity="0.95"/>
+<text x="2007.5" y="473.5" font-family="Inter,Arial,sans-serif" font-size="11.4" font-weight="700" fill="#5b6478">Có</text>
+<polygon points="2154.0,606 2626.0,606 2640.0,620 2640.0,658 2626.0,672 2154.0,672 2140.0,658 2140.0,620" fill="#fdeaea" stroke="#b23b3b" stroke-width="1.8" stroke-dasharray="5,3"/>
+<text x="2390.0" y="630.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#5c1414">LẶP qua từng dòng SKU</text>
+<text x="2390.0" y="647.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#5c1414">(for each sku_code trong revenue)</text>
+<path d="M2390.0,562.0 L2390.0,606.0" fill="none" stroke="#5b6478" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="2386.0" y="571.0" width="40.0" height="17" rx="3" fill="#f7f8fb" opacity="0.95"/>
+<text x="2390.0" y="584.0" font-family="Inter,Arial,sans-serif" font-size="11.4" font-weight="700" fill="#5b6478">Không</text>
+<rect x="2140.0" y="716" width="500" height="66" rx="6" ry="6" fill="#ffffff" stroke="#2c3e63" stroke-width="1.6"/>
+<text x="2390.0" y="740.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">LOOKSUP_1: GP2% theo sku_code</text>
+<text x="2390.0" y="757.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">→ p0_percent</text>
+<path d="M2390.0,672.0 L2390.0,716.0" fill="none" stroke="#5b6478" stroke-width="2.2" marker-end="url(#arrow)"/>
+<polygon points="2390.0,826 2640.0,885.0 2390.0,944 2140.0,885.0" fill="#fff4d6" stroke="#c98a12" stroke-width="1.8"/>
+<text x="2390.0" y="876.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="12.6" font-weight="600" fill="#5c3d05">is_media</text>
+<text x="2390.0" y="893.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="12.6" font-weight="600" fill="#5c3d05">(function = &#x27;Media&#x27;) ?</text>
+<path d="M2390.0,782.0 L2390.0,826.0" fill="none" stroke="#5b6478" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="2150.0" y="988" width="230" height="138" rx="6" ry="6" fill="#ffffff" stroke="#2c3e63" stroke-width="1.6"/>
+<text x="2265.0" y="1014.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">monthly_revenue = revenue/duration</text>
+<text x="2265.0" y="1031.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">LOOKSUP_2: Budget Min–Max theo Solution</text>
+<text x="2265.0" y="1048.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">→ Transparent/Unit_Cost_Default</text>
+<text x="2265.0" y="1065.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">(P0 lấy mức Default CAO NHẤT,</text>
+<text x="2265.0" y="1082.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">tier 0–500tr, làm mốc P0 media)</text>
+<text x="2265.0" y="1099.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">→ p1_percent theo monthly_revenue</text>
+<rect x="2400.0" y="988" width="230" height="84" rx="6" ry="6" fill="#ffffff" stroke="#2c3e63" stroke-width="1.6"/>
+<text x="2515.0" y="1013.0" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">p1_percent = p0_percent</text>
+<text x="2515.0" y="1030.0" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">(ngoài Media KHÔNG có</text>
+<text x="2515.0" y="1047.0" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">discount sản phẩm)</text>
+<path d="M2140.0,885.0 L2265.0,988.0" fill="none" stroke="#5b6478" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="2198.5" y="923.5" width="72.0" height="17" rx="3" fill="#f7f8fb" opacity="0.95"/>
+<text x="2202.5" y="936.5" font-family="Inter,Arial,sans-serif" font-size="11.4" font-weight="700" fill="#5b6478">Có (Media)</text>
+<path d="M2640.0,885.0 L2515.0,988.0" fill="none" stroke="#5b6478" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="2573.5" y="923.5" width="40.0" height="17" rx="3" fill="#f7f8fb" opacity="0.95"/>
+<text x="2577.5" y="936.5" font-family="Inter,Arial,sans-serif" font-size="11.4" font-weight="700" fill="#5b6478">Không</text>
+<rect x="2140.0" y="1170" width="500" height="66" rx="6" ry="6" fill="#ffffff" stroke="#2c3e63" stroke-width="1.6"/>
+<text x="2390.0" y="1194.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">discount_product_percent = p0 – p1</text>
+<text x="2390.0" y="1211.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">m1 = 1 – discount_product_percent</text>
+<path d="M2265.0,1126.0 L2265.0,1148.0 L2390.0,1148.0 L2390.0,1170.0" fill="none" stroke="#5b6478" stroke-width="2.2" marker-end="url(#arrow)"/>
+<path d="M2515.0,1072.0 L2515.0,1121.0 L2390.0,1121.0 L2390.0,1170.0" fill="none" stroke="#5b6478" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="2140.0" y="1280" width="500" height="102" rx="6" ry="6" fill="#ffffff" stroke="#2c3e63" stroke-width="1.6"/>
+<text x="2390.0" y="1305.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">Xếp hạng P0 Absolute giảm dần</text>
+<text x="2390.0" y="1322.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">(đồng hạng = cùng hạng)</text>
+<text x="2390.0" y="1339.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">Bundle ladder: 0/3/4/5/6/7% (hạng 6+)</text>
+<text x="2390.0" y="1356.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">m2 = 1 – discount_bundle</text>
+<path d="M2390.0,1236.0 L2390.0,1280.0" fill="none" stroke="#5b6478" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="2140.0" y="1426" width="500" height="84" rx="6" ry="6" fill="#ffffff" stroke="#2c3e63" stroke-width="1.6"/>
+<text x="2390.0" y="1451.0" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">LOOKSUP_3: Vertical × Solution</text>
+<text x="2390.0" y="1468.0" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">→ vertical_discount_percent</text>
+<text x="2390.0" y="1485.0" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">m6 = 1 – vertical_discount_percent</text>
+<path d="M2390.0,1382.0 L2390.0,1426.0" fill="none" stroke="#5b6478" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="2140.0" y="1554" width="500" height="102" rx="6" ry="6" fill="#ffffff" stroke="#2c3e63" stroke-width="1.6"/>
+<text x="2390.0" y="1579.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">Productivity: BU ratio (20%, trọng số quý)</text>
+<text x="2390.0" y="1596.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">+ Function ratio (80%, TB các function)</text>
+<text x="2390.0" y="1613.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">→ blended ratio → LOOKSUP_4_3</text>
+<text x="2390.0" y="1630.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">m5 = 1 – productivity_discount (toàn deal)</text>
+<path d="M2390.0,1510.0 L2390.0,1554.0" fill="none" stroke="#5b6478" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="2140.0" y="1700" width="500" height="84" rx="6" ry="6" fill="#ffffff" stroke="#2c3e63" stroke-width="1.6"/>
+<text x="2390.0" y="1725.0" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">CLV: Volume Deal (bracket) ×</text>
+<text x="2390.0" y="1742.0" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">Year Relationship (row) → LOOKSUP_5</text>
+<text x="2390.0" y="1759.0" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">m3 = 1 – clv_discount_percent</text>
+<path d="M2390.0,1656.0 L2390.0,1700.0" fill="none" stroke="#5b6478" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="2140.0" y="1828" width="500" height="102" rx="6" ry="6" fill="#ffffff" stroke="#2c3e63" stroke-width="1.6"/>
+<text x="2390.0" y="1853.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">Payment: AR baseline 45 ngày</text>
+<text x="2390.0" y="1870.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">saved_days = 45 – [deposit%×0 +</text>
+<text x="2390.0" y="1887.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">(1–deposit%)×payment_days]</text>
+<text x="2390.0" y="1904.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">discount_payment1 = (saved_days/15)×0.5%</text>
+<path d="M2390.0,1784.0 L2390.0,1828.0" fill="none" stroke="#5b6478" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="2140.0" y="1974" width="500" height="84" rx="6" ry="6" fill="#ffffff" stroke="#2c3e63" stroke-width="1.6"/>
+<text x="2390.0" y="1999.0" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">discount_payment2 = discount_payment1 ÷</text>
+<text x="2390.0" y="2016.0" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">(m1·m2·m6·m5·m3)</text>
+<text x="2390.0" y="2033.0" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">m_payment = 1 – discount_payment2</text>
+<path d="M2390.0,1930.0 L2390.0,1974.0" fill="none" stroke="#5b6478" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="2140.0" y="2102" width="500" height="84" rx="6" ry="6" fill="#ffffff" stroke="#2c3e63" stroke-width="1.6"/>
+<text x="2390.0" y="2127.0" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">m_until_5 = m1·m2·m6·m5</text>
+<text x="2390.0" y="2144.0" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">m_until_3 = m_until_5·m3</text>
+<text x="2390.0" y="2161.0" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">m_final = m_until_3·m_payment</text>
+<path d="M2390.0,2058.0 L2390.0,2102.0" fill="none" stroke="#5b6478" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="2140.0" y="2230" width="500" height="102" rx="6" ry="6" fill="#ffffff" stroke="#2c3e63" stroke-width="1.6"/>
+<text x="2390.0" y="2255.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">P0_abs = p0%×Total Revenue</text>
+<text x="2390.0" y="2272.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">P_until_5=P0×m_until_5 → CK giá</text>
+<text x="2390.0" y="2289.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">P_until_3=P0×m_until_3 → CK thương mại</text>
+<text x="2390.0" y="2306.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">P_final=P0×m_final → CK thanh toán</text>
+<path d="M2390.0,2186.0 L2390.0,2230.0" fill="none" stroke="#5b6478" stroke-width="2.2" marker-end="url(#arrow)"/>
+<polygon points="2390.0,2376 2640.0,2435.0 2390.0,2494 2140.0,2435.0" fill="#fff4d6" stroke="#c98a12" stroke-width="1.8"/>
+<text x="2390.0" y="2426.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="12.6" font-weight="600" fill="#5c3d05">Còn dòng SKU nào</text>
+<text x="2390.0" y="2443.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="12.6" font-weight="600" fill="#5c3d05">chưa xử lý?</text>
+<path d="M2390.0,2332.0 L2390.0,2376.0" fill="none" stroke="#5b6478" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="2140.0" y="2538" width="500" height="84" rx="6" ry="6" fill="#ffffff" stroke="#2c3e63" stroke-width="1.6"/>
+<text x="2390.0" y="2563.0" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">Ghi toàn bộ dòng vào sheet</text>
+<text x="2390.0" y="2580.0" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">cost_plus_pricing</text>
+<text x="2390.0" y="2597.0" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">(xoá cũ theo deal_id → ghi mới)</text>
+<path d="M2390.0,2494.0 L2390.0,2538.0" fill="none" stroke="#5b6478" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="2386.0" y="2503.0" width="27.200000000000003" height="17" rx="3" fill="#f7f8fb" opacity="0.95"/>
+<text x="2390.0" y="2516.0" font-family="Inter,Arial,sans-serif" font-size="11.4" font-weight="700" fill="#5b6478">Hết</text>
+<rect x="2140.0" y="2666" width="500" height="70" rx="35.0" ry="35.0" fill="#1c2b4a" stroke="#0d1730" stroke-width="2"/>
+<text x="2390.0" y="2692.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="700" fill="#ffffff">Trả rows[], warnings[],</text>
+<text x="2390.0" y="2709.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="700" fill="#ffffff">volumeDeal → dùng ở (E)</text>
+<path d="M2390.0,2622.0 L2390.0,2666.0" fill="none" stroke="#5b6478" stroke-width="2.2" marker-end="url(#arrow)"/>
+<path d="M2140.0,2435.0 L2098.0,2435.0 L2098.0,639.0 L2140.0,639.0" fill="none" stroke="#b23b3b" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="1986" y="1524.0" width="116.80000000000001" height="17" rx="3" fill="#f7f8fb" opacity="0.95"/>
+<text x="1990" y="1537.0" font-family="Inter,Arial,sans-serif" font-size="11.4" font-weight="700" fill="#b23b3b">Còn (SKU kế tiếp)</text>
+<polygon points="3060.0,210 3560.0,210 3560.0,244.1 3310.0,272 3060.0,244.1" fill="#1c2b4a" stroke="#0d1730" stroke-width="2"/>
+<text x="3310.0" y="228.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">(B) →</text>
+<text x="3310.0" y="245.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">dealId, deal</text>
+<rect x="3060.0" y="316" width="500" height="106" rx="4" ry="4" fill="#eef2ff" stroke="#3949ab" stroke-width="1.8"/>
+<line x1="3069.0" y1="316" x2="3069.0" y2="422" stroke="#3949ab" stroke-width="1.8"/>
+<line x1="3551.0" y1="316" x2="3551.0" y2="422" stroke="#3949ab" stroke-width="1.8"/>
+<text x="3310.0" y="343.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">calculateCompetitorPricing_()</text>
+<text x="3310.0" y="360.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">Không có competitor → mặc định = Team Proposed GP2%</text>
+<text x="3310.0" y="377.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">Có competitor: điểm = 0.4·Perf+0.3·Rel+0.2·Serv+0.1·Diff</text>
+<text x="3310.0" y="394.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">delta=(3–điểm)/2; target%=MF_A+(MF_pmax–MF_A)·delta</text>
+<rect x="3060.0" y="466" width="500" height="106" rx="4" ry="4" fill="#eef2ff" stroke="#3949ab" stroke-width="1.8"/>
+<line x1="3069.0" y1="466" x2="3069.0" y2="572" stroke="#3949ab" stroke-width="1.8"/>
+<line x1="3551.0" y1="466" x2="3551.0" y2="572" stroke="#3949ab" stroke-width="1.8"/>
+<text x="3310.0" y="493.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">calculateValueBasedPricing_()</text>
+<text x="3310.0" y="510.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">composite=0.3·EconImpact+0.25·Perf+0.2·Productivity</text>
+<text x="3310.0" y="527.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">+0.15·Access+0.1·StrategicValue; fv_total=composite/5×100</text>
+<text x="3310.0" y="544.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">pmax_value_price=(GP2/Revenue)×(1+maximum_premium×delta)</text>
+<rect x="3060.0" y="616" width="500" height="124" rx="4" ry="4" fill="#eef2ff" stroke="#3949ab" stroke-width="1.8"/>
+<line x1="3069.0" y1="616" x2="3069.0" y2="740" stroke="#3949ab" stroke-width="1.8"/>
+<line x1="3551.0" y1="616" x2="3551.0" y2="740" stroke="#3949ab" stroke-width="1.8"/>
+<text x="3310.0" y="644.0" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">calculateBepPricing_()</text>
+<text x="3310.0" y="661.0" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">CostForProject = PPC Absolute (hoặc 30% GP2 mặc định)</text>
+<text x="3310.0" y="678.0" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">+ GrowthCost(CAC%×GP2)+R&amp;D/Platform/G&amp;A/Reserve(ratio×Cost)</text>
+<text x="3310.0" y="695.0" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">= BEP Total → mf_floor%=BEP/VolumeDeal</text>
+<text x="3310.0" y="712.0" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">mf_target = BEP/(1–TargetMargin)</text>
+<rect x="3060.0" y="784" width="500" height="124" rx="4" ry="4" fill="#eef2ff" stroke="#3949ab" stroke-width="1.8"/>
+<line x1="3069.0" y1="784" x2="3069.0" y2="908" stroke="#3949ab" stroke-width="1.8"/>
+<line x1="3551.0" y1="784" x2="3551.0" y2="908" stroke="#3949ab" stroke-width="1.8"/>
+<text x="3310.0" y="812.0" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">calculatePnlPlanning_()</text>
+<text x="3310.0" y="829.0" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">Baseline / Worst(30%rev,30%cost,70%R&amp;D)</text>
+<text x="3310.0" y="846.0" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">Upside(120%,20%,50%) / Realistic(50%,25%,55%)</text>
+<text x="3310.0" y="863.0" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">GP3=GP2–CostForProject</text>
+<text x="3310.0" y="880.0" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">PL3=GP3–Growth–R&amp;D–Platform–GA–Reserve</text>
+<rect x="3060.0" y="952" width="500" height="84" rx="6" ry="6" fill="#ffffff" stroke="#2c3e63" stroke-width="1.6"/>
+<text x="3310.0" y="977.0" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">Ghi 4 sheet audit:</text>
+<text x="3310.0" y="994.0" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">competitor_pricing · value_based_pricing ·</text>
+<text x="3310.0" y="1011.0" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">bep_pricing · pnl_planning</text>
+<rect x="3060.0" y="1080" width="500" height="52" rx="26.0" ry="26.0" fill="#1c2b4a" stroke="#0d1730" stroke-width="2"/>
+<text x="3310.0" y="1106.0" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="700" fill="#ffffff">Trả warnings[] → (E)</text>
+<path d="M3310.0,272.0 L3310.0,316.0" fill="none" stroke="#5b6478" stroke-width="2.2" marker-end="url(#arrow)"/>
+<path d="M3310.0,422.0 L3310.0,466.0" fill="none" stroke="#5b6478" stroke-width="2.2" marker-end="url(#arrow)"/>
+<path d="M3310.0,572.0 L3310.0,616.0" fill="none" stroke="#5b6478" stroke-width="2.2" marker-end="url(#arrow)"/>
+<path d="M3310.0,740.0 L3310.0,784.0" fill="none" stroke="#5b6478" stroke-width="2.2" marker-end="url(#arrow)"/>
+<path d="M3310.0,908.0 L3310.0,952.0" fill="none" stroke="#5b6478" stroke-width="2.2" marker-end="url(#arrow)"/>
+<path d="M3310.0,1036.0 L3310.0,1080.0" fill="none" stroke="#5b6478" stroke-width="2.2" marker-end="url(#arrow)"/>
+<polygon points="3980.0,210 4480.0,210 4480.0,244.1 4230.0,272 3980.0,244.1" fill="#1c2b4a" stroke="#0d1730" stroke-width="2"/>
+<text x="4230.0" y="228.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">(C) + (D) →</text>
+<text x="4230.0" y="245.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">rows/volumeDeal + 4 model kết quả</text>
+<rect x="3980.0" y="316" width="500" height="102" rx="6" ry="6" fill="#ffffff" stroke="#2c3e63" stroke-width="1.6"/>
+<text x="4230.0" y="341.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">matchObjectiveWeights_(strategy_objective)</text>
+<text x="4230.0" y="358.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">5 objective: Attack Competitor / Entry New Segment /</text>
+<text x="4230.0" y="375.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">Maximize Profit / Increase Penetration / Build Product</text>
+<text x="4230.0" y="392.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">(không khớp → mặc định 25/25/25/25)</text>
+<rect x="3980.0" y="462" width="500" height="66" rx="6" ry="6" fill="#ffffff" stroke="#2c3e63" stroke-width="1.6"/>
+<text x="4230.0" y="486.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">Blended% = Σ(model% × weight) / Σweight</text>
+<text x="4230.0" y="503.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">(loại model null, renormalize trọng số còn lại)</text>
+<rect x="3980.0" y="572" width="500" height="102" rx="6" ry="6" fill="#ffffff" stroke="#2c3e63" stroke-width="1.6"/>
+<text x="4230.0" y="597.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">computeApprovalTier_()</text>
+<text x="4230.0" y="614.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">Recommended=Blended% · Proposed=TeamProposed%</text>
+<text x="4230.0" y="631.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">Floor=BEP mf_floor%</text>
+<text x="4230.0" y="648.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">Deviation=(Recommended–Proposed)/Recommended</text>
+<path d="M4230.0,272.0 L4230.0,316.0" fill="none" stroke="#5b6478" stroke-width="2.2" marker-end="url(#arrow)"/>
+<path d="M4230.0,418.0 L4230.0,462.0" fill="none" stroke="#5b6478" stroke-width="2.2" marker-end="url(#arrow)"/>
+<path d="M4230.0,528.0 L4230.0,572.0" fill="none" stroke="#5b6478" stroke-width="2.2" marker-end="url(#arrow)"/>
+<polygon points="4230.0,718 4480.0,777.0 4230.0,836 3980.0,777.0" fill="#fff4d6" stroke="#c98a12" stroke-width="1.8"/>
+<text x="4230.0" y="777.0" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="12.6" font-weight="600" fill="#5c3d05">Proposed &lt; Floor ?</text>
+<path d="M4230.0,674.0 L4230.0,718.0" fill="none" stroke="#5b6478" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="4510" y="718" width="260" height="66" rx="6" ry="6" fill="#ffffff" stroke="#2c3e63" stroke-width="1.6"/>
+<text x="4640.0" y="742.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">Tier = Below Floor</text>
+<text x="4640.0" y="759.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">(CEO + CFO bắt buộc)</text>
+<path d="M4480.0,777.0 L4495.0,777.0 L4495.0,751.0 L4510.0,751.0" fill="none" stroke="#5b6478" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="4491.0" y="751.0" width="20.8" height="17" rx="3" fill="#f7f8fb" opacity="0.95"/>
+<text x="4495.0" y="764.0" font-family="Inter,Arial,sans-serif" font-size="11.4" font-weight="700" fill="#5b6478">Có</text>
+<polygon points="4230.0,880 4480.0,939.0 4230.0,998 3980.0,939.0" fill="#fff4d6" stroke="#c98a12" stroke-width="1.8"/>
+<text x="4230.0" y="939.0" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="12.6" font-weight="600" fill="#5c3d05">Proposed ≥ Recommended ?</text>
+<path d="M4230.0,836.0 L4230.0,880.0" fill="none" stroke="#5b6478" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="4226.0" y="845.0" width="40.0" height="17" rx="3" fill="#f7f8fb" opacity="0.95"/>
+<text x="4230.0" y="858.0" font-family="Inter,Arial,sans-serif" font-size="11.4" font-weight="700" fill="#5b6478">Không</text>
+<rect x="4510" y="880" width="260" height="66" rx="6" ry="6" fill="#ffffff" stroke="#2c3e63" stroke-width="1.6"/>
+<text x="4640.0" y="904.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">Tier = L0</text>
+<text x="4640.0" y="921.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">(POD Lead)</text>
+<path d="M4480.0,939.0 L4495.0,939.0 L4495.0,913.0 L4510.0,913.0" fill="none" stroke="#5b6478" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="4491.0" y="913.0" width="20.8" height="17" rx="3" fill="#f7f8fb" opacity="0.95"/>
+<text x="4495.0" y="926.0" font-family="Inter,Arial,sans-serif" font-size="11.4" font-weight="700" fill="#5b6478">Có</text>
+<polygon points="4230.0,1042 4480.0,1101.0 4230.0,1160 3980.0,1101.0" fill="#fff4d6" stroke="#c98a12" stroke-width="1.8"/>
+<text x="4230.0" y="1101.0" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="12.6" font-weight="600" fill="#5c3d05">Deviation ≤ 10% ?</text>
+<path d="M4230.0,998.0 L4230.0,1042.0" fill="none" stroke="#5b6478" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="4226.0" y="1007.0" width="40.0" height="17" rx="3" fill="#f7f8fb" opacity="0.95"/>
+<text x="4230.0" y="1020.0" font-family="Inter,Arial,sans-serif" font-size="11.4" font-weight="700" fill="#5b6478">Không</text>
+<rect x="4510" y="1042" width="260" height="66" rx="6" ry="6" fill="#ffffff" stroke="#2c3e63" stroke-width="1.6"/>
+<text x="4640.0" y="1066.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">Tier = L1</text>
+<text x="4640.0" y="1083.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">(POD Director + Finance Director)</text>
+<path d="M4480.0,1101.0 L4495.0,1101.0 L4495.0,1075.0 L4510.0,1075.0" fill="none" stroke="#5b6478" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="4491.0" y="1075.0" width="20.8" height="17" rx="3" fill="#f7f8fb" opacity="0.95"/>
+<text x="4495.0" y="1088.0" font-family="Inter,Arial,sans-serif" font-size="11.4" font-weight="700" fill="#5b6478">Có</text>
+<polygon points="4230.0,1204 4480.0,1263.0 4230.0,1322 3980.0,1263.0" fill="#fff4d6" stroke="#c98a12" stroke-width="1.8"/>
+<text x="4230.0" y="1263.0" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="12.6" font-weight="600" fill="#5c3d05">Deviation ≤ 20% ?</text>
+<path d="M4230.0,1160.0 L4230.0,1204.0" fill="none" stroke="#5b6478" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="4226.0" y="1169.0" width="40.0" height="17" rx="3" fill="#f7f8fb" opacity="0.95"/>
+<text x="4230.0" y="1182.0" font-family="Inter,Arial,sans-serif" font-size="11.4" font-weight="700" fill="#5b6478">Không</text>
+<rect x="4510" y="1204" width="260" height="66" rx="6" ry="6" fill="#ffffff" stroke="#2c3e63" stroke-width="1.6"/>
+<text x="4640.0" y="1228.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">Tier = L2</text>
+<text x="4640.0" y="1245.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">(+ COO / Finance Director)</text>
+<path d="M4480.0,1263.0 L4495.0,1263.0 L4495.0,1237.0 L4510.0,1237.0" fill="none" stroke="#5b6478" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="4491.0" y="1237.0" width="20.8" height="17" rx="3" fill="#f7f8fb" opacity="0.95"/>
+<text x="4495.0" y="1250.0" font-family="Inter,Arial,sans-serif" font-size="11.4" font-weight="700" fill="#5b6478">Có</text>
+<rect x="3980.0" y="1366" width="500" height="66" rx="6" ry="6" fill="#ffffff" stroke="#2c3e63" stroke-width="1.6"/>
+<text x="4230.0" y="1390.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">Tier = L3</text>
+<text x="4230.0" y="1407.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">(Finance Director + CEO — escalate)</text>
+<path d="M4230.0,1322.0 L4230.0,1366.0" fill="none" stroke="#5b6478" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="4226.0" y="1331.0" width="40.0" height="17" rx="3" fill="#f7f8fb" opacity="0.95"/>
+<text x="4230.0" y="1344.0" font-family="Inter,Arial,sans-serif" font-size="11.4" font-weight="700" fill="#5b6478">Không</text>
+<rect x="3980.0" y="1476" width="500" height="84" rx="6" ry="6" fill="#ffffff" stroke="#2c3e63" stroke-width="1.6"/>
+<text x="4230.0" y="1501.0" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">writePricingSnapshot_() /</text>
+<text x="4230.0" y="1518.0" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">writeGovernanceSnapshot_()</text>
+<text x="4230.0" y="1535.0" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">(CacheService TTL 10&#x27; + sheet audit)</text>
+<path d="M4770.0,751.0 L4790.0,751.0 L4790.0,1518.0 L4480.0,1518.0" fill="none" stroke="#5b6478" stroke-width="2.2" marker-end="url(#arrow)"/>
+<path d="M4770.0,913.0 L4790.0,913.0 L4790.0,1518.0 L4480.0,1518.0" fill="none" stroke="#5b6478" stroke-width="2.2" marker-end="url(#arrow)"/>
+<path d="M4770.0,1075.0 L4790.0,1075.0 L4790.0,1518.0 L4480.0,1518.0" fill="none" stroke="#5b6478" stroke-width="2.2" marker-end="url(#arrow)"/>
+<path d="M4770.0,1237.0 L4790.0,1237.0 L4790.0,1518.0 L4480.0,1518.0" fill="none" stroke="#5b6478" stroke-width="2.2" marker-end="url(#arrow)"/>
+<path d="M4230.0,1432.0 L4230.0,1476.0" fill="none" stroke="#5b6478" stroke-width="2.2" marker-end="url(#arrow)"/>
+<polygon points="3980.0,1604 4480.0,1604 4480.0,1638.1 4230.0,1666 3980.0,1638.1" fill="#1c2b4a" stroke="#0d1730" stroke-width="2"/>
+<text x="4230.0" y="1622.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">→ (H)</text>
+<text x="4230.0" y="1639.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">hiển thị Pricing Results</text>
+<path d="M4230.0,1560.0 L4230.0,1604.0" fill="none" stroke="#5b6478" stroke-width="2.2" marker-end="url(#arrow)"/>
+<polygon points="4900.0,210 5400.0,210 5400.0,244.1 5150.0,272 4900.0,244.1" fill="#1c2b4a" stroke="#0d1730" stroke-width="2"/>
+<text x="5150.0" y="220.0" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">(H) →</text>
+<text x="5150.0" y="237.0" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">User bấm &#x27;Send Pricing Result&#x27;</text>
+<text x="5150.0" y="254.0" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">(chỉ khi status = Submitted)</text>
+<rect x="4900.0" y="316" width="500" height="48" rx="6" ry="6" fill="#ffffff" stroke="#2c3e63" stroke-width="1.6"/>
+<text x="5150.0" y="340.0" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">Nhập Context &amp; Evidence</text>
+<polygon points="5150.0,408 5400.0,467.0 5150.0,526 4900.0,467.0" fill="#fff4d6" stroke="#c98a12" stroke-width="1.8"/>
+<text x="5150.0" y="458.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="12.6" font-weight="600" fill="#5c3d05">Đã có approval flow</text>
+<text x="5150.0" y="475.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="12.6" font-weight="600" fill="#5c3d05">&#x27;InProgress&#x27; cho deal này?</text>
+<path d="M5150.0,272.0 L5150.0,316.0" fill="none" stroke="#5b6478" stroke-width="2.2" marker-end="url(#arrow)"/>
+<path d="M5150.0,364.0 L5150.0,408.0" fill="none" stroke="#5b6478" stroke-width="2.2" marker-end="url(#arrow)"/>
+<path d="M5430,408 L5670,408 L5670,474 Q5610.0,498 5550.0,480.0 Q5490.0,462 5430,474 Z" fill="#f2f2f2" stroke="#6b6f76" stroke-width="1.6"/>
+<text x="5550.0" y="434.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#33363b">Lỗi: đã có flow đang chạy</text>
+<text x="5550.0" y="451.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#33363b">→ dừng lại, không tạo mới</text>
+<path d="M5400.0,467.0 L5415.0,467.0 L5415.0,447.0 L5430.0,447.0" fill="none" stroke="#5b6478" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="5411.0" y="444.0" width="20.8" height="17" rx="3" fill="#f7f8fb" opacity="0.95"/>
+<text x="5415.0" y="457.0" font-family="Inter,Arial,sans-serif" font-size="11.4" font-weight="700" fill="#5b6478">Có</text>
+<rect x="4900.0" y="570" width="500" height="142" rx="4" ry="4" fill="#eef2ff" stroke="#3949ab" stroke-width="1.8"/>
+<line x1="4909.0" y1="570" x2="4909.0" y2="712" stroke="#3949ab" stroke-width="1.8"/>
+<line x1="5391.0" y1="570" x2="5391.0" y2="712" stroke="#3949ab" stroke-width="1.8"/>
+<text x="5150.0" y="598.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">initApprovalFlow_()</text>
+<text x="5150.0" y="615.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">getApprovalRouting_(tier):</text>
+<text x="5150.0" y="632.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">L0: POD Lead | L1: POD Director→Finance Director</text>
+<text x="5150.0" y="649.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">L2: COO→Finance Director</text>
+<text x="5150.0" y="666.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">L3/BelowFloor: Finance Director→CEO</text>
+<text x="5150.0" y="683.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">(mỗi step 1 token UUID riêng)</text>
+<path d="M5150.0,526.0 L5150.0,570.0" fill="none" stroke="#5b6478" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="5146.0" y="535.0" width="40.0" height="17" rx="3" fill="#f7f8fb" opacity="0.95"/>
+<text x="5150.0" y="548.0" font-family="Inter,Arial,sans-serif" font-size="11.4" font-weight="700" fill="#5b6478">Không</text>
+<rect x="4900.0" y="756" width="500" height="84" rx="6" ry="6" fill="#ffffff" stroke="#2c3e63" stroke-width="1.6"/>
+<text x="5150.0" y="781.0" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">writeApprovalStateToOverall_()</text>
+<text x="5150.0" y="798.0" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">Ghi approval_json + 5 cột</text>
+<text x="5150.0" y="815.0" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">quick-status vào fact_overall</text>
+<path d="M5150.0,712.0 L5150.0,756.0" fill="none" stroke="#5b6478" stroke-width="2.2" marker-end="url(#arrow)"/>
+<path d="M4900.0,884 L5400.0,884 L5400.0,968 Q5275.0,992 5150.0,974.0 Q5025.0,956 4900.0,968 Z" fill="#f2f2f2" stroke="#6b6f76" stroke-width="1.6"/>
+<text x="5150.0" y="911.0" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#33363b">sendApprovalStepEmail_(step hiện tại)</text>
+<text x="5150.0" y="928.0" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#33363b">GmailApp gửi email HTML</text>
+<text x="5150.0" y="945.0" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#33363b">(link Approve/Reject có token)</text>
+<path d="M5150.0,840.0 L5150.0,884.0" fill="none" stroke="#5b6478" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="4900.0" y="1024" width="500" height="70" rx="35.0" ry="35.0" fill="#1c2b4a" stroke="#0d1730" stroke-width="2"/>
+<text x="5150.0" y="1050.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="700" fill="#ffffff">Chờ Approver phản hồi</text>
+<text x="5150.0" y="1067.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="700" fill="#ffffff">qua email (step = Pending)</text>
+<path d="M5150.0,980.0 L5150.0,1024.0" fill="none" stroke="#5b6478" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="4900.0" y="1138" width="500" height="102" rx="6" ry="6" fill="#ffffff" stroke="#2c3e63" stroke-width="1.6"/>
+<text x="5150.0" y="1163.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">Approver click Approve/Reject</text>
+<text x="5150.0" y="1180.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">→ doGet(action=...) →</text>
+<text x="5150.0" y="1197.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">handleApprovalAction_()</text>
+<text x="5150.0" y="1214.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">(form xác nhận + comment)</text>
+<path d="M5150.0,1094.0 L5150.0,1138.0" fill="none" stroke="#5b6478" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="4900.0" y="1284" width="500" height="88" rx="4" ry="4" fill="#eef2ff" stroke="#3949ab" stroke-width="1.8"/>
+<line x1="4909.0" y1="1284" x2="4909.0" y2="1372" stroke="#3949ab" stroke-width="1.8"/>
+<line x1="5391.0" y1="1284" x2="5391.0" y2="1372" stroke="#3949ab" stroke-width="1.8"/>
+<text x="5150.0" y="1311.0" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">recordApprovalDecision_()</text>
+<text x="5150.0" y="1328.0" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">Kiểm tra token hợp lệ +</text>
+<text x="5150.0" y="1345.0" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">step đang ở trạng thái Pending</text>
+<path d="M5150.0,1240.0 L5150.0,1284.0" fill="none" stroke="#5b6478" stroke-width="2.2" marker-end="url(#arrow)"/>
+<polygon points="5150.0,1416 5400.0,1475.0 5150.0,1534 4900.0,1475.0" fill="#fff4d6" stroke="#c98a12" stroke-width="1.8"/>
+<text x="5150.0" y="1475.0" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="12.6" font-weight="600" fill="#5c3d05">Quyết định = Reject ?</text>
+<path d="M5150.0,1372.0 L5150.0,1416.0" fill="none" stroke="#5b6478" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="5430" y="1416" width="240" height="88" rx="44.0" ry="44.0" fill="#1c2b4a" stroke="#0d1730" stroke-width="2"/>
+<text x="5550.0" y="1443.0" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="700" fill="#ffffff">overallStatus = Rejected</text>
+<text x="5550.0" y="1460.0" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="700" fill="#ffffff">notifySubmitterResult_() →</text>
+<text x="5550.0" y="1477.0" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="700" fill="#ffffff">KẾT THÚC: Rejected</text>
+<path d="M5400.0,1475.0 L5415.0,1475.0 L5415.0,1460.0 L5430.0,1460.0" fill="none" stroke="#5b6478" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="5411.0" y="1454.5" width="20.8" height="17" rx="3" fill="#f7f8fb" opacity="0.95"/>
+<text x="5415.0" y="1467.5" font-family="Inter,Arial,sans-serif" font-size="11.4" font-weight="700" fill="#5b6478">Có</text>
+<polygon points="5150.0,1578 5400.0,1637.0 5150.0,1696 4900.0,1637.0" fill="#fff4d6" stroke="#c98a12" stroke-width="1.8"/>
+<text x="5150.0" y="1628.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="12.6" font-weight="600" fill="#5c3d05">Còn step tiếp theo</text>
+<text x="5150.0" y="1645.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="12.6" font-weight="600" fill="#5c3d05">trong chuỗi duyệt?</text>
+<path d="M5150.0,1534.0 L5150.0,1578.0" fill="none" stroke="#5b6478" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="5146.0" y="1543.0" width="104.0" height="17" rx="3" fill="#f7f8fb" opacity="0.95"/>
+<text x="5150.0" y="1556.0" font-family="Inter,Arial,sans-serif" font-size="11.4" font-weight="700" fill="#5b6478">Không (Approve)</text>
+<rect x="5430" y="1578" width="240" height="66" rx="6" ry="6" fill="#ffffff" stroke="#2c3e63" stroke-width="1.6"/>
+<text x="5550.0" y="1602.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">currentStepIndex++</text>
+<text x="5550.0" y="1619.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">sendApprovalStepEmail_(step kế tiếp)</text>
+<path d="M5400.0,1637.0 L5415.0,1637.0 L5415.0,1611.0 L5430.0,1611.0" fill="none" stroke="#5b6478" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="5411.0" y="1611.0" width="20.8" height="17" rx="3" fill="#f7f8fb" opacity="0.95"/>
+<text x="5415.0" y="1624.0" font-family="Inter,Arial,sans-serif" font-size="11.4" font-weight="700" fill="#5b6478">Có</text>
+<path d="M5670.0,1611.0 L5685.0,1611.0 L5685.0,1059.0 L5400.0,1059.0" fill="none" stroke="#b23b3b" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="5606.0" y="1322.0" width="148.8" height="17" rx="3" fill="#f7f8fb" opacity="0.95"/>
+<text x="5610.0" y="1335.0" font-family="Inter,Arial,sans-serif" font-size="11.4" font-weight="700" fill="#b23b3b">Gửi email step kế tiếp</text>
+<rect x="4900.0" y="1740" width="500" height="66" rx="6" ry="6" fill="#ffffff" stroke="#2c3e63" stroke-width="1.6"/>
+<text x="5150.0" y="1764.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">overallStatus = Approved</text>
+<text x="5150.0" y="1781.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">notifySubmitterResult_()</text>
+<path d="M5150.0,1696.0 L5150.0,1740.0" fill="none" stroke="#5b6478" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="5146.0" y="1705.0" width="27.200000000000003" height="17" rx="3" fill="#f7f8fb" opacity="0.95"/>
+<text x="5150.0" y="1718.0" font-family="Inter,Arial,sans-serif" font-size="11.4" font-weight="700" fill="#5b6478">Hết</text>
+<rect x="4900.0" y="1850" width="500" height="70" rx="35.0" ry="35.0" fill="#1c2b4a" stroke="#0d1730" stroke-width="2"/>
+<text x="5150.0" y="1876.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="700" fill="#ffffff">KẾT THÚC: Approved</text>
+<text x="5150.0" y="1893.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="700" fill="#ffffff">→ mở khoá &#x27;Export Internal Quotation&#x27;</text>
+<path d="M5150.0,1806.0 L5150.0,1850.0" fill="none" stroke="#5b6478" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="5820.0" y="210" width="500" height="84" rx="6" ry="6" fill="#ffffff" stroke="#2c3e63" stroke-width="1.6"/>
+<text x="6070.0" y="235.0" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">View Deal – listDeals()</text>
+<text x="6070.0" y="252.0" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">(đọc fact_overall, không quét</text>
+<text x="6070.0" y="269.0" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">fact_revenue mỗi lần)</text>
+<rect x="5820.0" y="338" width="500" height="120" rx="6" ry="6" fill="#ffffff" stroke="#2c3e63" stroke-width="1.6"/>
+<text x="6070.0" y="364.0" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">Pricing Results screen</text>
+<text x="6070.0" y="381.0" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">getPricingAuditTrail(dealId)</text>
+<text x="6070.0" y="398.0" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">Cache(10&#x27;) → Snapshot → Live fallback</text>
+<text x="6070.0" y="415.0" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">Cost-Plus / Competitor / Value-Based / BEP /</text>
+<text x="6070.0" y="432.0" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">Blended + Approval Card + PnL Mini</text>
+<path d="M6070.0,294.0 L6070.0,338.0" fill="none" stroke="#5b6478" stroke-width="2.2" marker-end="url(#arrow)"/>
+<polygon points="6070.0,502 6320.0,561.0 6070.0,620 5820.0,561.0" fill="#fff4d6" stroke="#c98a12" stroke-width="1.8"/>
+<text x="6070.0" y="552.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="12.6" font-weight="600" fill="#5c3d05">User có quyền</text>
+<text x="6070.0" y="569.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="12.6" font-weight="600" fill="#5c3d05">view_pl3 (authority sheet)?</text>
+<path d="M6070.0,458.0 L6070.0,502.0" fill="none" stroke="#5b6478" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="6350" y="502" width="240" height="66" rx="6" ry="6" fill="#ffffff" stroke="#2c3e63" stroke-width="1.6"/>
+<text x="6470.0" y="526.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">Có: hiện đầy đủ đến PL3</text>
+<text x="6470.0" y="543.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">(Net Profit)</text>
+<path d="M6320.0,561.0 L6335.0,561.0 L6335.0,535.0 L6350.0,535.0" fill="none" stroke="#5b6478" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="6331.0" y="535.0" width="20.8" height="17" rx="3" fill="#f7f8fb" opacity="0.95"/>
+<text x="6335.0" y="548.0" font-family="Inter,Arial,sans-serif" font-size="11.4" font-weight="700" fill="#5b6478">Có</text>
+<rect x="5820.0" y="664" width="500" height="66" rx="6" ry="6" fill="#ffffff" stroke="#2c3e63" stroke-width="1.6"/>
+<text x="6070.0" y="688.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">Không: ẩn PL3</text>
+<text x="6070.0" y="705.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">— chỉ hiển thị đến GP3</text>
+<path d="M6070.0,620.0 L6070.0,664.0" fill="none" stroke="#5b6478" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="6066.0" y="629.0" width="40.0" height="17" rx="3" fill="#f7f8fb" opacity="0.95"/>
+<text x="6070.0" y="642.0" font-family="Inter,Arial,sans-serif" font-size="11.4" font-weight="700" fill="#5b6478">Không</text>
+<rect x="5820.0" y="774" width="500" height="84" rx="6" ry="6" fill="#ffffff" stroke="#2c3e63" stroke-width="1.6"/>
+<text x="6070.0" y="799.0" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">PnL Planning (full màn hình) –</text>
+<text x="6070.0" y="816.0" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">getPnlPlanning(dealId)</text>
+<text x="6070.0" y="833.0" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">4 kịch bản: Baseline / Worst / Upside / Realistic</text>
+<path d="M6070.0,730.0 L6070.0,774.0" fill="none" stroke="#5b6478" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="5820.0" y="902" width="500" height="84" rx="6" ry="6" fill="#ffffff" stroke="#2c3e63" stroke-width="1.6"/>
+<text x="6070.0" y="927.0" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">Portfolio Optimization –</text>
+<text x="6070.0" y="944.0" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">getPortfolioOptimizationData()</text>
+<text x="6070.0" y="961.0" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">(nạp từ Portfolio Snapshot — Phase G)</text>
+<path d="M6070.0,858.0 L6070.0,902.0" fill="none" stroke="#5b6478" stroke-width="2.2" marker-end="url(#arrow)"/>
+<polygon points="6070.0,1030 6320.0,1089.0 6070.0,1148 5820.0,1089.0" fill="#fff4d6" stroke="#c98a12" stroke-width="1.8"/>
+<text x="6070.0" y="1089.0" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="12.6" font-weight="600" fill="#5c3d05">Deal status = Approved?</text>
+<path d="M6070.0,986.0 L6070.0,1030.0" fill="none" stroke="#5b6478" stroke-width="2.2" marker-end="url(#arrow)"/>
+<path d="M6350,1030 L6590,1030 L6590,1096 Q6530.0,1120 6470.0,1102.0 Q6410.0,1084 6350,1096 Z" fill="#f2f2f2" stroke="#6b6f76" stroke-width="1.6"/>
+<text x="6470.0" y="1056.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#33363b">Deal Export – getDealExport()</text>
+<text x="6470.0" y="1073.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#33363b">→ xuất Internal Quotation</text>
+<path d="M6320.0,1089.0 L6335.0,1089.0 L6335.0,1069.0 L6350.0,1069.0" fill="none" stroke="#5b6478" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="6331.0" y="1066.0" width="20.8" height="17" rx="3" fill="#f7f8fb" opacity="0.95"/>
+<text x="6335.0" y="1079.0" font-family="Inter,Arial,sans-serif" font-size="11.4" font-weight="700" fill="#5b6478">Có</text>
+<rect x="5820.0" y="1192" width="500" height="70" rx="35.0" ry="35.0" fill="#1c2b4a" stroke="#0d1730" stroke-width="2"/>
+<text x="6070.0" y="1218.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="700" fill="#ffffff">KẾT THÚC</text>
+<text x="6070.0" y="1235.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="700" fill="#ffffff">(hoặc quay lại Home cho deal tiếp theo)</text>
+<path d="M6070.0,1148.0 L6070.0,1192.0" fill="none" stroke="#5b6478" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="6066.0" y="1157.0" width="40.0" height="17" rx="3" fill="#f7f8fb" opacity="0.95"/>
+<text x="6070.0" y="1170.0" font-family="Inter,Arial,sans-serif" font-size="11.4" font-weight="700" fill="#5b6478">Không</text>
+<path d="M6470.0,1108.0 L6320.0,1227.0" fill="none" stroke="#5b6478" stroke-width="2.2" marker-end="url(#arrow)"/>
+<polygon points="2140.0,2950 2640.0,2950 2640.0,2984.1 2390.0,3012 2140.0,2984.1" fill="#1c2b4a" stroke="#0d1730" stroke-width="2"/>
+<text x="2390.0" y="2968.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">(B) →</text>
+<text x="2390.0" y="2985.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">sau mỗi lần saveDeal()</text>
+<rect x="2140.0" y="3056" width="500" height="66" rx="6" ry="6" fill="#ffffff" stroke="#2c3e63" stroke-width="1.6"/>
+<text x="2390.0" y="3080.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">computePortfolioOptimizationData_()</text>
+<text x="2390.0" y="3097.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">groupByDealId_ – gom toàn bộ deal Active</text>
+<rect x="2140.0" y="3166" width="500" height="66" rx="6" ry="6" fill="#ffffff" stroke="#2c3e63" stroke-width="1.6"/>
+<text x="2390.0" y="3190.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">pearsonCorrelation_ – đo tương quan</text>
+<text x="2390.0" y="3207.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">đa dạng hoá danh mục theo vertical/BU/client</text>
+<rect x="2140.0" y="3276" width="500" height="66" rx="6" ry="6" fill="#ffffff" stroke="#2c3e63" stroke-width="1.6"/>
+<text x="2390.0" y="3300.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">computeHhi_ – chỉ số tập trung (HHI)</text>
+<text x="2390.0" y="3317.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">theo vertical, client, BU trên tổng Volume</text>
+<rect x="2140.0" y="3386" width="500" height="84" rx="6" ry="6" fill="#ffffff" stroke="#2c3e63" stroke-width="1.6"/>
+<text x="2390.0" y="3411.0" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">writePortfolioSnapshot_()</text>
+<text x="2390.0" y="3428.0" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">lưu cache KHÔNG TTL — ghi đè</text>
+<text x="2390.0" y="3445.0" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="600" fill="#1c2b4a">mỗi khi có deal mới lưu</text>
+<polygon points="2140.0,3514 2640.0,3514 2640.0,3548.1 2390.0,3576 2140.0,3548.1" fill="#1c2b4a" stroke="#0d1730" stroke-width="2"/>
+<text x="2390.0" y="3532.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">→ (H)</text>
+<text x="2390.0" y="3549.5" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">màn Portfolio Optimization</text>
+<path d="M2390.0,3012.0 L2390.0,3056.0" fill="none" stroke="#5b6478" stroke-width="2.2" marker-end="url(#arrow)"/>
+<path d="M2390.0,3122.0 L2390.0,3166.0" fill="none" stroke="#5b6478" stroke-width="2.2" marker-end="url(#arrow)"/>
+<path d="M2390.0,3232.0 L2390.0,3276.0" fill="none" stroke="#5b6478" stroke-width="2.2" marker-end="url(#arrow)"/>
+<path d="M2390.0,3342.0 L2390.0,3386.0" fill="none" stroke="#5b6478" stroke-width="2.2" marker-end="url(#arrow)"/>
+<path d="M2390.0,3470.0 L2390.0,3514.0" fill="none" stroke="#5b6478" stroke-width="2.2" marker-end="url(#arrow)"/>
+<path d="M800.0,1765.0 L1200.0,1765.0 L1200.0,241.0 L1220.0,241.0" fill="none" stroke="#3b5bb2" stroke-width="2.2" marker-end="url(#arrow)"/>
+<path d="M1720.0,1240.0 L2120.0,1240.0 L2120.0,241.0 L2140.0,241.0" fill="none" stroke="#3b5bb2" stroke-width="2.2" marker-end="url(#arrow)"/>
+<path d="M1720.0,1336.0 L2100.0,1336.0 L2100.0,170.0 L3040.0,170.0 L3040.0,241.0 L3060.0,241.0" fill="none" stroke="#3b5bb2" stroke-width="2.2" marker-end="url(#arrow)"/>
+<path d="M1720.0,1560.0 L1780.0,1560.0 L1780.0,2910.0 L2390.0,2910.0 L2390.0,2950.0" fill="none" stroke="#3b5bb2" stroke-width="2.2" marker-end="url(#arrow)"/>
+<path d="M2640.0,2701.0 L3770.0,2701.0 L3770.0,241.0 L3980.0,241.0" fill="none" stroke="#3b5bb2" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="3536.0" y="1458.0" width="123.2" height="17" rx="3" fill="#f7f8fb" opacity="0.95"/>
+<text x="3540.0" y="1471.0" font-family="Inter,Arial,sans-serif" font-size="11.4" font-weight="700" fill="#3b5bb2">rows[], volumeDeal</text>
+<path d="M3560.0,1106.0 L3920.0,1106.0 L3920.0,261.0 L3980.0,241.0" fill="none" stroke="#3b5bb2" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="3841.0" y="665.5" width="104.0" height="17" rx="3" fill="#f7f8fb" opacity="0.95"/>
+<text x="3845.0" y="678.5" font-family="Inter,Arial,sans-serif" font-size="11.4" font-weight="700" fill="#3b5bb2">4 model kết quả</text>
+<path d="M4480.0,1635.0 L4810.0,1635.0 L4810.0,100.0 L5780.0,100.0 L5780.0,398.0 L5820.0,398.0" fill="none" stroke="#3b5bb2" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="5242.666666666667" y="698.0" width="180.8" height="17" rx="3" fill="#f7f8fb" opacity="0.95"/>
+<text x="5246.666666666667" y="711.0" font-family="Inter,Arial,sans-serif" font-size="11.4" font-weight="700" fill="#3b5bb2">Blended Margin + Tier duyệt</text>
+<path d="M5820.0,398.0 L5750.0,398.0 L5750.0,150.0 L5150.0,150.0 L5150.0,210.0" fill="none" stroke="#2e8b57" stroke-width="2.2" stroke-dasharray="7,5" marker-end="url(#arrow)"/>
+<rect x="5520.0" y="248.2" width="180.8" height="17" rx="3" fill="#f7f8fb" opacity="0.95"/>
+<text x="5524.0" y="261.2" font-family="Inter,Arial,sans-serif" font-size="11.4" font-weight="700" fill="#2e8b57">Click &#x27;Send Pricing Result&#x27;</text>
+<path d="M5400.0,1885.0 L5705.0,1885.0 L5705.0,398.0 L5820.0,398.0" fill="none" stroke="#2e8b57" stroke-width="2.2" stroke-dasharray="7,5" marker-end="url(#arrow)"/>
+<rect x="5653.5" y="1128.5" width="148.8" height="17" rx="3" fill="#f7f8fb" opacity="0.95"/>
+<text x="5657.5" y="1141.5" font-family="Inter,Arial,sans-serif" font-size="11.4" font-weight="700" fill="#2e8b57">Cập nhật Approval Card</text>
+<path d="M5670.0,1460.0 L5725.0,1460.0 L5725.0,398.0 L5820.0,398.0" fill="none" stroke="#b23b3b" stroke-width="2.2" stroke-dasharray="7,5" marker-end="url(#arrow)"/>
+<path d="M2640.0,3545.0 L2680.0,3545.0 L2680.0,170.0 L5750.0,170.0 L5750.0,944.0 L5820.0,944.0" fill="none" stroke="#3b5bb2" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="4216.0" y="1540.0" width="123.2" height="17" rx="3" fill="#f7f8fb" opacity="0.95"/>
+<text x="4220.0" y="1553.0" font-family="Inter,Arial,sans-serif" font-size="11.4" font-weight="700" fill="#3b5bb2">Portfolio Snapshot</text>
+<path d="M6320.0,1227.0 L6630.0,1227.0 L6630.0,50.0 L550.0,50.0 L550.0,210.0" fill="none" stroke="#8a8f9c" stroke-width="2.2" stroke-dasharray="7,5" marker-end="url(#arrow)"/>
+<rect x="4132.0" y="539.8" width="353.6" height="17" rx="3" fill="#f7f8fb" opacity="0.95"/>
+<text x="4136.0" y="552.8" font-family="Inter,Arial,sans-serif" font-size="11.4" font-weight="700" fill="#8a8f9c">Vòng lặp — quay lại Home cho deal / thao tác tiếp theo</text></svg>
+    </div>
+  </div>
+</body>
+</html>
